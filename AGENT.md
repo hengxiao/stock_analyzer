@@ -40,6 +40,23 @@ Work through the phases **in order**. Each phase should be fully complete before
 
 ---
 
+### Phase 0 — Git Branch Setup
+
+**Before writing any files**, create a dedicated branch for this analysis run:
+
+```bash
+# Determine today's date and the ticker symbol
+BRANCH="$(date +%Y-%m-%d)-<TICKER>"   # e.g. 2026-03-15-NVDA
+
+git checkout -b "$BRANCH"
+```
+
+- Branch name format: `YYYY-MM-DD-TICKER` (uppercase ticker, e.g. `2026-03-15-NVDA`)
+- If the branch already exists, append a suffix (e.g. `-2`) to avoid collision
+- All subsequent file writes happen on this branch; `master` is never touched during the analysis
+
+---
+
 ### Phase 1 — Company Overview (`company_info/`)
 
 **Goal:** Understand what the company does at a granular level.
@@ -367,6 +384,36 @@ Write `final_report.md` in the project root using the template below. Draw on ev
 
 *This report is AI-generated for informational and research purposes only. It is not financial advice.*
 ```
+
+---
+
+## Phase 5 — Commit & Push
+
+After `final_report.md` is written and verified, commit everything and push to GitHub.
+
+**Steps:**
+1. Stage all new and modified files:
+   ```bash
+   git add -A
+   ```
+2. Commit with a structured message:
+   ```bash
+   git commit -m "analysis(<TICKER>): complete 4-phase <Company Name> stock analysis (<date range>)
+
+   Phase 1: company overview + <N> segment summaries
+   Phase 2: <N> news articles + news_summary.md
+   Phase 3: <N> fiscal periods + trend_report.md
+   Phase 4: final_report.md
+
+   Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+   ```
+3. Push the branch to GitHub:
+   ```bash
+   git push -u origin <branch-name>
+   ```
+   - If the `origin` remote does not exist, note this clearly to the user and skip the push — do **not** configure or create remotes autonomously.
+   - If the push fails due to authentication, report the error and skip — do **not** attempt to store credentials.
+4. Report the final branch name and commit hash to the user.
 
 ---
 
